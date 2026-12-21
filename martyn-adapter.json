@@ -1,0 +1,18 @@
+{
+  "id": "eldergenix/Martyn-Glimmer-30B-PTE-MLX-LoRA",
+  "sha256": "728064c2507353b2c9e135ecb2881c06b1f241294cca627bd515d5e07ea9c51e",
+  "parent_sha256": "9a8b2cbced387318cefd0914a5e70ebecdb812628033b3600b7203dbc4bfcfa0",
+  "adapter_format": "GGUF",
+  "base": "meta-models/Muse-Glimmer-1.5-30B-ExecuTorch",
+  "revision": "e290bb1556dce9ffc4d90b19ee819ea3b5ad89f9",
+  "file": "metal-int4-text/model.pte",
+  "base_sha256": "43fa4068d0709a7c430ebed4ed8ee642a3778fc69f6767c6a038d0581ac37a6c",
+  "adapter_scale": 0.5,
+  "rank": 8,
+  "alpha": 16,
+  "pairs": 417,
+  "layers": 52,
+  "context": 8192,
+  "doi": "10.5281/zenodo.25468219",
+  "code": "https://github.com/Eldergenix/Martyn-Glimmer-30B-PTE-MLX-LoRA"
+}
