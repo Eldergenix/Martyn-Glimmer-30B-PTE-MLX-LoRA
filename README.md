@@ -1,12 +1,32 @@
 # Martyn Glimmer 1.5 30B · ExecuTorch weights with Apple MLX
 
-[Research paper](https://doi.org/10.5281/zenodo.25468219) · [Weights](https://huggingface.co/eldergenix/Martyn-Glimmer-30B-PTE-MLX-LoRA/tree/main) · [Source and study](https://github.com/Eldergenix/Martyn-Glimmer-30B-PTE-MLX-LoRA) · [Companion adapter](https://huggingface.co/eldergenix/Martyn-Glimmer-30B-GGUF-LoRA) · [Tutorial](https://eldergenix.com/portfolio/index.html?view=writing&post=martyn-local-coding)
+**Martyn finished a previously timed-out repair in 548 seconds and recalled the changed file after both verified repairs.** This 216 MB LoRA runs on Glimmer’s ExecuTorch Metal INT4 weights through Apple MLX. It kept all 16 previously passing Python checks and passed all six additional exercises.
 
-This adapter kept **16 of 22** prior checks passing after transfer to the Metal INT4 export. In a separate Martyn team baseline, this route verified **5 of 6** multi-role repairs. Locale-aware formatting ended with an incomplete stream.
+[Research paper](https://doi.org/10.5281/zenodo.25468219) · [Weights](https://huggingface.co/eldergenix/Martyn-Glimmer-30B-PTE-MLX-LoRA/tree/main) · [Benchmark data](study/README.md) · [Companion adapter](https://huggingface.co/eldergenix/Martyn-Glimmer-30B-GGUF-LoRA) · [Tutorial](https://eldergenix.com/portfolio/index.html?view=writing&post=martyn-local-coding)
+
+## What improved in Martyn
+
+Martyn added project memory and fixed how it handled tool output. Both versions used the same weights on a 36 GB M3 Max.
+
+| Application benchmark | Before | After |
+| --- | ---: | ---: |
+| Repeated media tags | Timed out at 600 s | **Verified in 548 s** |
+| Graph expansion | 389 s | 654 s |
+| Correct filename in a fresh chat | 0/1 eligible | **2/2 eligible** |
+| Verified repairs under recorded time limits | 1/2 | **2/2** |
+| Verified repairs within 10 minutes | 1/2 | 1/2 |
+
+![Martyn running PTE/MLX. A timeout became a verified media repair in 548 seconds. Graph repair took 654 seconds, up from 389.](study/martyn-pte.svg)
+
+Only successful repairs generated a filename question. The gain in completed work depended on allowing extra time.
+
+**Adapter comparison.** The parent and release each passed **16/22** repeated checks and **6/6** additional checks. In a separate multi-agent baseline, Martyn verified **5/6 repairs** using this model for inspection, testing, editing and review.
+
+## Model and requirements
 
 Use this file with the pinned Metal INT4 **text** export and the companion decoder. The decoder reads the named tensor segments from the PTE, runs the network in Apple MLX and adds a separate GGUF adapter at scale 0.5. The native Muse executable does not load this sidecar. The packed base coefficients stay unchanged.
 
-**Download scope** · The 216,319,808-byte file is a rank-8 LoRA adapter. It requires the base checkpoint below. The 30B parameter count belongs to the base. This release covers English text and Python coding experiments on a single 36 GB M3 Max.
+**Download** · This 216 MB rank-8 LoRA requires the separate 30B base checkpoint below. I evaluated English prompts and Python code on one 36 GB M3 Max.
 
 | Property | Value |
 | --- | --- |
@@ -58,11 +78,9 @@ The immediate comparison is against a shared **parent adapter**. Every case had 
 | Former holdout | 6/12 | 6/12 |
 | Additional confirmation | 6/6 | 6/6 |
 
-**Earlier training experiment.** The initial GGUF adapter went from 3/12 base passes to 6/12 after training on 40 functions. Excluding three tasks with overlapping rules gave 3/9 and 4/9. The exact two-sided paired test for the full comparison gave p = 0.25. The initial result belongs to the parent. Both released children together preserved 35 passes and added one across 50 repeated checks.
+**What transferred.** Training used the GGUF backbone. This evaluation measures how well the resulting adapter retained performance when applied to the ExecuTorch export in MLX. Total application time for the two repairs rose from 989.6 to 1,201.6 seconds, including the earlier timeout.
 
-**A different experiment held weights fixed.** With project memory and a tool-output fix, fresh threads recalled changed filenames in 4/4 eligible cases versus 0/3 across both routes. Both runtimes completed 3/4 coding repairs by 600 seconds. Timing for this route changed from 989.6 s to 1,201.6 s, including one baseline timeout. The updated graph repair used 654.0 seconds. The updated route did more work and took longer.
-
-The six team jobs used the same local model for different roles. The 5/6 score describes the whole application under one scenario per task. [Case data](https://github.com/Eldergenix/Martyn-Glimmer-30B-PTE-MLX-LoRA/tree/main/study) include failures. The team block is a baseline, with no claim of an optimization speedup.
+**Team baseline.** Martyn verified scoring, ordering, CSV parsing, scheduling and calendar ranges. The number-formatting attempt ended with an incomplete stream. [Case data](https://github.com/Eldergenix/Martyn-Glimmer-30B-PTE-MLX-LoRA/tree/main/study) include failures. The team block is a baseline, with no claim of an optimization speedup.
 
 ## How training worked
 

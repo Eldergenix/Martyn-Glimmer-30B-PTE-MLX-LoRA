@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="350" viewBox="0 0 600 350" role="img" aria-labelledby="title desc">
+<title id="title">PTE/MLX · Repair time</title><desc id="desc">The media repair timed out at 600 seconds before the update and passed in 548 seconds after. The graph repair rose from 389 to 654 seconds.</desc>
+<rect width="600" height="350" rx="14" fill="#f6f6f1"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#182e38">
+<text x="24" y="37" text-anchor="start" font-size="24" fill="#182e38" font-weight="700">PTE/MLX · Repair time</text>
+<text x="576" y="36" text-anchor="end" font-size="18" fill="#445661" font-weight="400">Seconds</text>
+<path d="M24 55H576" stroke="#c5cdcc"/>
+<text x="24" y="86" text-anchor="start" font-size="21" fill="#182e38" font-weight="700">Repeated media tags</text>
+<text x="24" y="122" text-anchor="start" font-size="18" fill="#576982" font-weight="400">Before</text>
+<rect x="120" y="107" width="380" height="18" rx="3" fill="#dee4e1"/>
+<rect x="120" y="107" width="325.8" height="18" rx="3" fill="#576982"/>
+<text x="132" y="122" text-anchor="start" font-size="16" fill="#fff" font-weight="700">TIMEOUT</text>
+<text x="575" y="123" text-anchor="end" font-size="20" fill="#576982" font-weight="700">600 s</text>
+<text x="24" y="154" text-anchor="start" font-size="18" fill="#007266" font-weight="400">After</text>
+<rect x="120" y="139" width="380" height="18" rx="3" fill="#dee4e1"/>
+<rect x="120" y="139" width="297.3" height="18" rx="3" fill="#007266"/>
+<text x="575" y="155" text-anchor="end" font-size="20" fill="#007266" font-weight="700">548 s</text>
+<path d="M445.7 102v60" stroke="#172937" stroke-width="2.4" stroke-dasharray="4 3"/>
+<text x="24" y="211" text-anchor="start" font-size="21" fill="#182e38" font-weight="700">Graph expansion</text>
+<text x="24" y="247" text-anchor="start" font-size="18" fill="#576982" font-weight="400">Before</text>
+<rect x="120" y="232" width="380" height="18" rx="3" fill="#dee4e1"/>
+<rect x="120" y="232" width="211.4" height="18" rx="3" fill="#576982"/>
+<text x="575" y="248" text-anchor="end" font-size="20" fill="#576982" font-weight="700">389 s</text>
+<text x="24" y="279" text-anchor="start" font-size="18" fill="#007266" font-weight="400">After</text>
+<rect x="120" y="264" width="380" height="18" rx="3" fill="#dee4e1"/>
+<rect x="120" y="264" width="355.0" height="18" rx="3" fill="#007266"/>
+<text x="575" y="280" text-anchor="end" font-size="20" fill="#007266" font-weight="700">654 s</text>
+<path d="M445.7 227v60" stroke="#172937" stroke-width="2.4" stroke-dasharray="4 3"/>
+<path d="M24 304H576" stroke="#c5cdcc"/>
+<text x="24" y="332" text-anchor="start" font-size="18" fill="#445661" font-weight="400">Dashed line at 600 s. The timeout was a failed run.</text>
+</g></svg>
